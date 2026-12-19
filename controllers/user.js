@@ -583,6 +583,7 @@ exports.getSavedListings = async (req, res) => {
 
 
 
+
 exports.updateAccountDetails = async (req, res) => {
   try {
     const { id } = req.user;
@@ -614,20 +615,19 @@ exports.updateAccountDetails = async (req, res) => {
 
     if (phone !== undefined) user.phone = phone;
 
-   if (hidePhone !== undefined) {
-  user.hidePhone = hidePhone === 'true';
-}
-    
+    if (hidePhone !== undefined) {
+      user.hidePhone = hidePhone === 'true' || hidePhone === true;
+    }
 
-   if (req.file) {
-  const result = await cloudinary.uploader.upload(req.file.path);
+    if (req.file) {
+      const result = await cloudinary.uploader.upload(req.file.path);
 
-  user.profileImage = result.secure_url;
+      user.profileImage = result.secure_url;
 
-  if (fs.existsSync(req.file.path)) {
-    fs.unlinkSync(req.file.path);
-  }
-}
+      if (fs.existsSync(req.file.path)) {
+        fs.unlinkSync(req.file.path);
+      }
+    }
 
     await user.save();
 
@@ -635,9 +635,15 @@ exports.updateAccountDetails = async (req, res) => {
       '-password -otp -otpExpiresAt'
     );
 
+    
+    const postedListings = await postModel.find({ user: id }).sort({ createdAt: -1 });
+
     return res.status(200).json({
       message: 'Account details updated',
-      data: safeUser
+      data: {
+        ...safeUser.toObject(),
+        postedListings
+      }
     });
 
   } catch (error) {
@@ -647,6 +653,7 @@ exports.updateAccountDetails = async (req, res) => {
     });
   }
 };
+
 exports.deleteMyAccount = async (req, res) => {
   try {
     const { id } = req.user;
