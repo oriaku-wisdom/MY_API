@@ -12,13 +12,15 @@ app.use(cors({
     origin: '*'
 }))
 
+app.use(morgan('dev'))
+
 app.use(express.json())
 app.use(userRouter)
 const port = 5800
 
 
 
-app.use(morgan('dev'))
+
 
 app.listen(port, ()=>{
     console.log(`Server is running on ${port}`)
