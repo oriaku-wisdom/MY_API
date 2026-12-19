@@ -6,11 +6,10 @@ const client = new BrevoClient({
 
 const sendEmail = async (content) => {
     try {
-        console.log(content);
         const response = await client.transactionalEmails.sendTransacEmail({
             sender: {
                 name: "cfast",
-                email: process.env.BREVO_EMAIL
+                email: process.env.BREVO_EMAIL || "wisdomoriaku33@gmail.com" // <-- Replace with your verified Brevo email
             },
             to: [{
                 name: content.name,
