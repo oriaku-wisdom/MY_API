@@ -14,12 +14,12 @@ app.use(cors({
 
 app.use(express.json())
 app.use(userRouter)
-const PORT = 5800
+const port = 5800
 
 
 
 app.use(morgan('dev'))
 
-app.listen(PORT, ()=>{
-    console.log(`Server is running on ${PORT}`)
+app.listen(port, ()=>{
+    console.log(`Server is running on ${port}`)
 })

@@ -13,6 +13,7 @@ const {
   getSavedListings,
   getMyAccount,
   updateAccountDetails,
+  deleteMyAccount,
   forgotPassword,
   resetPassword,
  createCategory,
@@ -53,5 +54,13 @@ router.put('/updateaccount', authenticate, uploadSingle, updateAccountDetails);
 
 router.get('/getallcategories', getAllCategories);
 
-router.post('/createcategory', createCategory)
+router.post('/categories', uploadSingle, createCategory);
+
+
+
+router.delete('/delete-account', authenticate, deleteMyAccount);
+
+
+
+
 module.exports = router;
