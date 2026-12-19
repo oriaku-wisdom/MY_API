@@ -1,6 +1,6 @@
+require('dotenv').config()
 const express = require('express')
 const app = express()
-require('dotenv').config()
 require('./database/database')
 const cors = require('cors')
 const morgan = require('morgan')
