@@ -7,7 +7,6 @@ const jwt = require('jsonwebtoken');
 const sendEmail = require('../utils/emails.js');
 const otp_generator = require('otp-generator');
 const cloudinary = require('../config/cloudinary.js');
-const {brevoClient} = require('@getbrevo/brevo')
 
 const {
   signUpTemplate,
