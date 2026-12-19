@@ -1,5 +1,5 @@
 const multer = require('multer');
-
+const fs = require('fs');
 const storage = multer.diskStorage({
     destination: (req, file, callback) => {
         callback(null, './uploads');
