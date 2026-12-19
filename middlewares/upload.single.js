@@ -30,10 +30,12 @@ const limits = {
     fileSize: 1024 * 1024 * 100
 };
 
-const uploadSingle = multer({
+const upload = multer({
     storage,
     fileFilter,
     limits
-}).single('profileImage');
+});
+
+const uploadSingle = (fieldName) => upload.single(fieldName);
 
 module.exports = uploadSingle;

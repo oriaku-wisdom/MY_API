@@ -50,13 +50,12 @@ router.put('/editlistings/:listingId', authenticate,  uploadArray, editListing);
 
 router.get('/myaccount', authenticate, getMyAccount);
 
-router.put('/updateaccount', authenticate, uploadSingle, updateAccountDetails);
+router.put('/updateaccount', authenticate, uploadSingle('profileImage'), updateAccountDetails);
 
 router.get('/getallcategories', getAllCategories);
 
-router.post('/categories', uploadSingle, createCategory);
 
-
+router.post('/categories', uploadSingle('image'), createCategory);
 
 router.delete('/delete-account', authenticate, deleteMyAccount);
 
