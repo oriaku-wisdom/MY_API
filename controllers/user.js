@@ -464,23 +464,45 @@ exports.editListing = async (req, res) => {
 
 exports.getAllListings = async (req, res) => {
   try {
-    const listings = await postModel.find({
-      status: 'Active'
-    })
-      .populate('user', 'fullName username ')
-      .populate('category', 'name');
+    const now = new Date();
+
+    // 1. Find any expired posts and remove their Cloudinary images + DB records immediately
+    const expiredPosts = await postModel.find({ expiresAt: { $lte: now } });
+    if (expiredPosts.length > 0) {
+      for (const post of expiredPosts) {
+        if (Array.isArray(post.images)) {
+          for (const img of post.images) {
+            if (img.imageId) {
+              await cloudinary.uploader.destroy(img.imageId);
+            }
+          }
+        }
+      }
+      await postModel.deleteMany({ expiresAt: { $lte: now } });
+    }
+
+   
+    const listings = await postModel
+      .find({
+        status: 'Active',
+        $or: [
+          { expiresAt: { $gt: now } },
+          { expiresAt: { $exists: false } }
+        ]
+      })
+      .populate('category', 'name')
+      .populate('user', 'fullName name username phone hidePhone')
+      .sort({ createdAt: -1 });
 
     return res.status(200).json({
       message: 'Listings fetched successfully',
       data: listings
     });
-
   } catch (error) {
-    return res.status(500).json({
-      message: error.message
-    });
+    return res.status(500).json({ message: error.message });
   }
 };
+
 
 exports.getMyAccount = async (req, res) => {
   try {
@@ -854,4 +876,40 @@ exports.getAllCategories = async (req, res) => {
             error: error.message
         });
     }
+};
+
+
+exports.deleteListing = async (req, res) => {
+  try {
+    const { id } = req.user;
+    const { listingId } = req.params;
+
+    const currentUser = await userModel.findById(id);
+    const post = await postModel.findById(listingId);
+
+    if (!post) {
+      return res.status(404).json({ message: 'Listing not found' });
+    }
+
+    const isAdmin = currentUser && currentUser.email === 'wisdomoriaku33@gmail.com';
+    const isOwner = post.user.toString() === id;
+
+    if (!isOwner && !isAdmin) {
+      return res.status(403).json({ message: 'Not authorized to delete this listing' });
+    }
+
+    if (Array.isArray(post.images)) {
+      for (const img of post.images) {
+        if (img.imageId) {
+          await cloudinary.uploader.destroy(img.imageId);
+        }
+      }
+    }
+
+    await postModel.findByIdAndDelete(listingId);
+
+    return res.status(200).json({ message: 'Listing deleted successfully' });
+  } catch (error) {
+    return res.status(500).json({ message: error.message });
+  }
 };

@@ -1,4 +1,3 @@
-
 const mongoose = require('mongoose');
 
 const postSchema = new mongoose.Schema({
@@ -25,10 +24,10 @@ const postSchema = new mongoose.Schema({
         required: true
     },
     phone: {
-  type: String,
-  required: true,
-  trim: true
-},
+        type: String,
+        required: true,
+        trim: true
+    },
     images: [{
         imageUrl: {
             type: String,
@@ -57,6 +56,10 @@ const postSchema = new mongoose.Schema({
         type: String,
         enum: ['Pending', 'Active', 'Expired'],
         default: 'Active'
+    },
+    expiresAt: {
+        type: Date,
+        default: () => new Date(Date.now() + 30 * 24 * 60 * 60 * 1000) // 
     }
 }, {
     timestamps: true

@@ -17,7 +17,8 @@ const {
   forgotPassword,
   resetPassword,
  createCategory,
-getAllCategories
+deleteListing,
+ getAllCategories
 } = require('../controllers/user.js');
 
 const { authenticate } = require('../middlewares/authorization');
@@ -35,6 +36,8 @@ router.post('/login', validate(loginSchema),Login);
 router.post('/resend-otp', validate(resendOtpSchema), resendOTP);
 
 router.post('/forgot-password',  forgotPassword);
+
+router.delete('/deletelisting/:listingId', authenticate, deleteListing);
 
 router.post('/reset-password/:id',  resetPassword);
 
