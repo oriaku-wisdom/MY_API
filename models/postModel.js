@@ -24,6 +24,11 @@ const postSchema = new mongoose.Schema({
         ref: 'Categories',
         required: true
     },
+    phone: {
+  type: String,
+  required: true,
+  trim: true
+},
     images: [{
         imageUrl: {
             type: String,

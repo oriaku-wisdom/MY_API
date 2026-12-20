@@ -279,6 +279,7 @@ exports.createListing = async (req, res) => {
       price,
       isNegotiable,
       category,
+       phone,
       state,
       city
     } = req.body;
@@ -333,6 +334,7 @@ exports.createListing = async (req, res) => {
       price,
       isNegotiable,
       category,
+       phone: phone || user.phone,
       location: {
         state,
         city
