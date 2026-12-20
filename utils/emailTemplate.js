@@ -126,7 +126,7 @@ exports.signUpTemplate = (name, otp, otpExpiry) => {
             <td class="content">
               <h1>Verify your email address</h1>
               <p>Hi ${name},</p>
-              <p>Thanks for signing up on cfast. Use the verification code below to complete your registration:</p>
+              <p>Thanks for signing up on this market place. Use the verification code below to complete your registration:</p>
 
               <div class="otp-container">
                 <div class="otp-code">${otp}</div>
@@ -140,8 +140,8 @@ exports.signUpTemplate = (name, otp, otpExpiry) => {
           <!-- Footer -->
           <tr>
             <td class="footer">
-              <p style="margin: 0 0 6px;">Sent by  faceBook clone &bull;</p>
-              <p style="margin: 0;">Need help? Reply to this email or contact cfast@gmail.com.</p>
+              <p style="margin: 0 0 6px;">Sent by wizzy marketPlace &bull;</p>
+              <p style="margin: 0;">Need help? Reply to this email or contact wisdomoriaku33@gmail.com.</p>
             </td>
           </tr>
         </table>
@@ -297,7 +297,7 @@ exports.resendOTPTemplate = (name, otp, otpExpiry) => {
             <tr>
                 <td class="footer">
                 <p style="margin: 0 0 6px;">Sent by cfast;</p>
-                <p style="margin: 0;">Need help? Reply to this email or contact cfast@gmail.com .</p>
+                <p style="margin: 0;">Need help? Reply to this email or contact wisdomoriaku33@gmail.com .</p>
                 </td>
             </tr>
             </table>
