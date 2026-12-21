@@ -879,37 +879,42 @@ exports.getAllCategories = async (req, res) => {
 };
 
 
+
+
 exports.deleteListing = async (req, res) => {
   try {
     const { id } = req.user;
     const { listingId } = req.params;
 
-    const currentUser = await userModel.findById(id);
-    const post = await postModel.findById(listingId);
+    const listing = await postModel.findOne({
+      _id: listingId,
+      user: id
+    });
 
-    if (!post) {
-      return res.status(404).json({ message: 'Listing not found' });
+    if (!listing) {
+      return res.status(404).json({
+        message: 'Listing not found or you are not authorized to delete it'
+      });
     }
 
-    const isAdmin = currentUser && currentUser.email === 'wisdomoriaku33@gmail.com';
-    const isOwner = post.user.toString() === id;
-
-    if (!isOwner && !isAdmin) {
-      return res.status(403).json({ message: 'Not authorized to delete this listing' });
-    }
-
-    if (Array.isArray(post.images)) {
-      for (const img of post.images) {
-        if (img.imageId) {
-          await cloudinary.uploader.destroy(img.imageId);
+    // Delete images from Cloudinary
+    if (Array.isArray(listing.images)) {
+      for (const image of listing.images) {
+        const publicId = image.imageId || image.fileId;
+        if (publicId) {
+          await cloudinary.uploader.destroy(publicId);
         }
       }
     }
 
     await postModel.findByIdAndDelete(listingId);
 
-    return res.status(200).json({ message: 'Listing deleted successfully' });
+    return res.status(200).json({
+      message: 'Listing deleted successfully'
+    });
   } catch (error) {
-    return res.status(500).json({ message: error.message });
+    return res.status(500).json({
+      message: error.message
+    });
   }
 };
